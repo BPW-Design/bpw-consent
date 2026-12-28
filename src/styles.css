@@ -4,230 +4,232 @@
  *
  *   :root { --bpwc-bg: #0e0021; --bpwc-accent: #7cf5c8; --bpwc-font: var(--font-outfit); }
  *
- * Everything is in @layer bpw-consent, so a site's own (unlayered) styles win.
+ * Deliberately unlayered, so CSS resets in layers (e.g. Tailwind's preflight)
+ * don't strip the banner's padding and button styles. Selectors are single
+ * classes, so a site can still override any rule with its own.
  */
-@layer bpw-consent {
-  :root {
-    --bpwc-bg: #ffffff;
-    --bpwc-fg: #111111;
-    --bpwc-muted: #5c5c66;
-    --bpwc-border: rgb(0 0 0 / 0.12);
-    --bpwc-accent: #111111;
-    --bpwc-accent-fg: #ffffff;
-    --bpwc-radius: 12px;
-    --bpwc-btn-radius: 999px;
-    --bpwc-font: inherit;
-    --bpwc-shadow: 0 10px 40px rgb(0 0 0 / 0.18);
-    --bpwc-z: 2147483000;
-  }
+:root {
+  --bpwc-bg: #ffffff;
+  --bpwc-fg: #111111;
+  --bpwc-muted: #5c5c66;
+  --bpwc-border: rgb(0 0 0 / 0.12);
+  --bpwc-accent: #111111;
+  --bpwc-accent-fg: #ffffff;
+  --bpwc-radius: 12px;
+  --bpwc-btn-radius: 999px;
+  --bpwc-font: inherit;
+  --bpwc-shadow: 0 10px 40px rgb(0 0 0 / 0.18);
+  --bpwc-z: 2147483000;
+}
 
-  .bpwc-banner,
-  .bpwc-dialog {
-    font-family: var(--bpwc-font);
-    color: var(--bpwc-fg);
-    background: var(--bpwc-bg);
-    border: 1px solid var(--bpwc-border);
-    border-radius: var(--bpwc-radius);
-    box-shadow: var(--bpwc-shadow);
-    box-sizing: border-box;
-  }
+.bpwc-banner,
+.bpwc-dialog {
+  font-family: var(--bpwc-font);
+  color: var(--bpwc-fg);
+  background: var(--bpwc-bg);
+  border: 1px solid var(--bpwc-border);
+  border-radius: var(--bpwc-radius);
+  box-shadow: var(--bpwc-shadow);
+  box-sizing: border-box;
+}
 
-  .bpwc-banner {
-    position: fixed;
-    z-index: var(--bpwc-z);
-    inset: auto 1rem 1rem 1rem;
-    max-width: 44rem;
-    margin-inline: auto;
-    padding: 1.25rem;
-    display: grid;
-    gap: 1rem;
-  }
+.bpwc-banner {
+  position: fixed;
+  z-index: var(--bpwc-z);
+  inset: auto 1rem 1rem 1rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
 
-  .bpwc-title {
-    margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
+.bpwc-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
 
-  .bpwc-body {
-    margin: 0.375rem 0 0;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--bpwc-muted);
-  }
+.bpwc-body {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--bpwc-muted);
+}
 
-  .bpwc-link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
+.bpwc-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
-  .bpwc-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+.bpwc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 
-  .bpwc-btn {
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 600;
-    padding: 0.625rem 1.125rem;
-    border-radius: var(--bpwc-btn-radius);
-    border: 1px solid var(--bpwc-accent);
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .bpwc-btn:hover {
-    opacity: 0.85;
-  }
-  .bpwc-btn:focus-visible,
-  .bpwc-close:focus-visible,
-  .bpwc-switch:focus-visible {
-    outline: 2px solid var(--bpwc-accent);
-    outline-offset: 2px;
-  }
-  .bpwc-btn--primary {
-    background: var(--bpwc-accent);
-    color: var(--bpwc-accent-fg);
-  }
-  .bpwc-btn--ghost {
-    background: transparent;
-    color: var(--bpwc-fg);
-    border-color: var(--bpwc-border);
-  }
+.bpwc-btn {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--bpwc-btn-radius);
+  border: 1px solid var(--bpwc-accent);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.bpwc-btn:hover {
+  opacity: 0.85;
+}
+.bpwc-btn:focus-visible,
+.bpwc-close:focus-visible,
+.bpwc-switch:focus-visible {
+  outline: 2px solid var(--bpwc-accent);
+  outline-offset: 2px;
+}
+.bpwc-btn--primary {
+  background: var(--bpwc-accent);
+  color: var(--bpwc-accent-fg);
+}
+.bpwc-btn--ghost {
+  background: transparent;
+  color: var(--bpwc-fg);
+  border-color: var(--bpwc-border);
+}
 
-  .bpwc-dialog {
-    width: min(36rem, calc(100vw - 2rem));
-    max-height: calc(100dvh - 2rem);
-    padding: 0;
-    overflow: auto;
-  }
-  .bpwc-dialog::backdrop {
-    background: rgb(0 0 0 / 0.5);
-  }
-  .bpwc-dialog__inner {
-    padding: 1.5rem;
-    display: grid;
-    gap: 1rem;
-  }
-  .bpwc-dialog__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-  }
-  .bpwc-close {
-    font: inherit;
-    font-size: 1.5rem;
-    line-height: 1;
-    width: 2rem;
-    height: 2rem;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--bpwc-fg);
-    cursor: pointer;
-  }
+.bpwc-dialog {
+  /* resets like Tailwind's set margin: 0, which stops the browser centring it */
+  margin: auto;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+}
+.bpwc-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.bpwc-dialog__inner {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.bpwc-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.bpwc-close {
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bpwc-fg);
+  cursor: pointer;
+}
 
-  .bpwc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--bpwc-border);
-  }
-  .bpwc-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 0.875rem 0;
-    border-bottom: 1px solid var(--bpwc-border);
-  }
-  .bpwc-item label {
-    cursor: pointer;
-  }
-  .bpwc-item__label {
-    display: block;
-    margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-  .bpwc-item__desc {
-    display: block;
-    margin: 0.25rem 0 0;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: var(--bpwc-muted);
-  }
-  .bpwc-always {
-    flex-shrink: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--bpwc-muted);
-  }
+.bpwc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--bpwc-border);
+}
+.bpwc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--bpwc-border);
+}
+.bpwc-item label {
+  cursor: pointer;
+}
+.bpwc-item__label {
+  display: block;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.bpwc-item__desc {
+  display: block;
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--bpwc-muted);
+}
+.bpwc-always {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bpwc-muted);
+}
 
-  .bpwc-switch {
-    appearance: none;
-    flex-shrink: 0;
-    position: relative;
-    width: 2.75rem;
-    height: 1.5rem;
-    margin: 0;
-    border-radius: 999px;
-    background: var(--bpwc-border);
-    cursor: pointer;
-    transition: background 0.15s;
-  }
+.bpwc-switch {
+  appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--bpwc-border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.bpwc-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+}
+.bpwc-switch:checked {
+  background: var(--bpwc-accent);
+}
+.bpwc-switch:checked::after {
+  transform: translateX(1.25rem);
+}
+
+.bpwc-embed {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--bpwc-bg);
+  color: var(--bpwc-fg);
+  font-family: var(--bpwc-font);
+  border-radius: var(--bpwc-radius);
+  overflow: hidden;
+}
+.bpwc-embed > * {
+  grid-area: 1 / 1;
+}
+.bpwc-embed__panel {
+  position: relative;
+  max-width: 28rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+.bpwc-embed__panel .bpwc-actions {
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bpwc-btn,
+  .bpwc-switch,
   .bpwc-switch::after {
-    content: "";
-    position: absolute;
-    top: 0.1875rem;
-    left: 0.1875rem;
-    width: 1.125rem;
-    height: 1.125rem;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
-    transition: transform 0.15s;
-  }
-  .bpwc-switch:checked {
-    background: var(--bpwc-accent);
-  }
-  .bpwc-switch:checked::after {
-    transform: translateX(1.25rem);
-  }
-
-  .bpwc-embed {
-    position: relative;
-    display: grid;
-    place-items: center;
-    background: var(--bpwc-bg);
-    color: var(--bpwc-fg);
-    font-family: var(--bpwc-font);
-    border-radius: var(--bpwc-radius);
-    overflow: hidden;
-  }
-  .bpwc-embed > * {
-    grid-area: 1 / 1;
-  }
-  .bpwc-embed__panel {
-    position: relative;
-    max-width: 28rem;
-    padding: 1.25rem;
-    text-align: center;
-  }
-  .bpwc-embed__panel .bpwc-actions {
-    justify-content: center;
-    margin-top: 0.75rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bpwc-btn,
-    .bpwc-switch,
-    .bpwc-switch::after {
-      transition: none;
-    }
+    transition: none;
   }
 }

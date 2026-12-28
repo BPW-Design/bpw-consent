@@ -99,7 +99,7 @@ On the server, `parseConsent(cookieValue, version)` reads the same cookie.
 
 ## Theming
 
-Override the CSS variables in the site's CSS. The defaults live in `@layer bpw-consent`, so unlayered site styles always win.
+Override the CSS variables in the site's CSS. The styles are unlayered single-class rules, so Tailwind's reset can't strip them and a site can still override any rule.
 
 ```css
 :root {
