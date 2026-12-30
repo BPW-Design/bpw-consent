@@ -2,8 +2,9 @@
 
 Cookie consent for BPW Design's Next.js builds, written for UK PECR and UK GDPR:
 
-- a banner where "Reject all" is as easy as "Accept all"
-- a preferences panel with a toggle for each category, which visitors can reopen from the footer
+- a small corner banner by default, where "Reject" is as easy as "Accept" (or a larger card with `layout: "card"`)
+- after the visitor chooses, a small cookie icon that reopens the preferences
+- a preferences panel with a toggle for each category
 - Google Tag Manager that only loads once there's consent, with Google Consent Mode v2 signals
 - `ConsentScript` for other third-party scripts and `ConsentEmbed` for YouTube, Vimeo and Maps embeds
 - withdrawn categories have their cookies cleared (GA, Google Ads, Meta, LinkedIn, Clarity and Hotjar by default)
@@ -53,7 +54,7 @@ export default function RootLayout({ children }) {
 }
 ```
 
-The provider renders the banner and preferences panel itself. Add a way back in to the footer:
+The provider renders the banner, the cookie icon and the preferences panel itself. A footer link is a good second way back in:
 
 ```tsx
 import { CookieSettingsButton } from "@bpw/consent";
@@ -91,6 +92,9 @@ On the server, `parseConsent(cookieValue, version)` reads the same cookie.
 | --- | --- | --- |
 | `categories` | (required) | Any of `"analytics"`, `"marketing"`, `"functional"` |
 | `policyUrl` | (required) | The site's cookie notice |
+| `layout` | `"compact"` | `"compact"` corner card, or `"card"` for a larger banner with a title |
+| `position` | `"left"` | Bottom corner for the compact banner and cookie icon |
+| `showIcon` | `true` | The cookie icon shown once someone has chosen |
 | `version` | `1` | Bump it when the site adds new kinds of cookies, so everyone is asked again |
 | `expiryDays` | `180` | When to ask again |
 | `cookieName` | `bpw_consent` | |
@@ -112,6 +116,10 @@ Override the CSS variables in the site's CSS. The styles are unlayered single-cl
   --bpwc-font: var(--font-outfit);
 }
 ```
+
+### Stacking
+
+The banner and icon use `--bpwc-z` (default `1000`). If the site has a custom cursor or its own overlays, set it between them, e.g. `--bpwc-z: 85` on bpw.design, which puts it above the logo brief (81) and below the cursor (90). The preferences panel is a native modal `<dialog>`, so it always sits on top of everything.
 
 ## GTM setup for each container
 

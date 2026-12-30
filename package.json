@@ -1,6 +1,6 @@
 {
   "name": "@bpw/consent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cookie consent for BPW Design's Next.js builds: banner, preferences, consent-gated scripts and embeds, Google Consent Mode v2.",
   "private": true,
   "type": "module",

@@ -23,6 +23,9 @@ export interface ConsentText {
   policyLinkLabel: string;
   acceptAll: string;
   rejectAll: string;
+  /** Used instead of acceptAll / rejectAll when the site has only one category. */
+  accept: string;
+  reject: string;
   manage: string;
   save: string;
   preferencesTitle: string;
@@ -31,6 +34,15 @@ export interface ConsentText {
   necessaryDescription: string;
   alwaysOn: string;
   close: string;
+  /**
+   * The compact banner's one line. "{categories}" becomes the site's categories,
+   * e.g. "analytics" or "analytics and marketing".
+   */
+  compactBody: string;
+  /** The compact banner's link to the preferences panel. */
+  settings: string;
+  /** Accessible name of the cookie icon button. */
+  iconLabel: string;
   categories: Record<ConsentCategory, CategoryText>;
 }
 
@@ -44,6 +56,19 @@ export interface ConsentConfig {
    * Visitors who chose under an older version are asked again.
    */
   version?: number;
+  /**
+   * "compact" (default): a small corner card with one line and equal Accept / Reject
+   * buttons. "card": a larger banner with a title and fuller explanation.
+   */
+  layout?: "compact" | "card";
+  /** Which bottom corner the compact banner and cookie icon sit in. Default "left". */
+  position?: "left" | "right";
+  /**
+   * Once a choice is made, show a small cookie icon that reopens the preferences.
+   * Default true. Turn it off only if the site has another obvious way back in,
+   * such as a <CookieSettingsButton> in the footer.
+   */
+  showIcon?: boolean;
   /** Cookie that stores the choice. Default "bpw_consent". */
   cookieName?: string;
   /** How long a choice lasts before the visitor is asked again. Default 180 days. */

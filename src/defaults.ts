@@ -10,16 +10,21 @@ export const DEFAULT_TEXT: ConsentText = {
   policyLinkLabel: "Read our cookie notice",
   acceptAll: "Accept all",
   rejectAll: "Reject all",
+  accept: "Accept",
+  reject: "Reject",
   manage: "Manage preferences",
   save: "Save preferences",
   preferencesTitle: "Cookie preferences",
   preferencesBody:
-    "Choose which optional cookies you're happy for us to use. You can change your mind at any time from the cookie settings link at the bottom of every page.",
+    "Choose which optional cookies you're happy for us to use. You can change your mind at any time using the cookie icon or the cookie settings link.",
   necessaryLabel: "Strictly necessary",
   necessaryDescription:
     "Needed for the site to work, for example to remember your cookie choices and keep forms secure. These can't be turned off.",
   alwaysOn: "Always on",
   close: "Close",
+  compactBody: "We'd like to use {categories} cookies to understand how the site is used and improve it.",
+  settings: "Settings",
+  iconLabel: "Cookie settings",
   categories: {
     analytics: {
       label: "Analytics",

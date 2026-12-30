@@ -8,6 +8,7 @@ import { clearCookies, NONE, parseConsent, withdrawn, writeConsentCookie } from 
 import type { ConsentCategory, ConsentChoices, ConsentConfig, ConsentText } from "./types";
 import { ConsentBanner } from "./ConsentBanner";
 import { ConsentPreferences } from "./ConsentPreferences";
+import { ConsentIcon } from "./ConsentIcon";
 
 export interface ConsentContextValue {
   /** False during server render and before the cookie has been read. */
@@ -27,6 +28,9 @@ export interface ConsentContextValue {
   categories: ConsentCategory[];
   policyUrl: string;
   text: ConsentText;
+  layout: "compact" | "card";
+  position: "left" | "right";
+  showIcon: boolean;
 }
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);
@@ -51,6 +55,9 @@ export function ConsentProvider({ config, children }: { config: ConsentConfig; c
   const version = config.version ?? 1;
   const expiryDays = config.expiryDays ?? DEFAULT_EXPIRY_DAYS;
   const { categories, policyUrl } = config;
+  const layout = config.layout ?? "compact";
+  const position = config.position ?? "left";
+  const showIcon = config.showIcon ?? true;
 
   const raw = useSyncExternalStore(
     subscribe,
@@ -117,14 +124,18 @@ export function ConsentProvider({ config, children }: { config: ConsentConfig; c
       categories,
       policyUrl,
       text,
+      layout,
+      position,
+      showIcon,
     }),
-    [ready, stored, choices, acceptAll, rejectAll, save, grant, preferencesOpen, categories, policyUrl, text],
+    [ready, stored, choices, acceptAll, rejectAll, save, grant, preferencesOpen, categories, policyUrl, text, layout, position, showIcon],
   );
 
   return (
     <ConsentContext.Provider value={value}>
       {children}
       <ConsentBanner />
+      <ConsentIcon />
       <ConsentPreferences />
     </ConsentContext.Provider>
   );
